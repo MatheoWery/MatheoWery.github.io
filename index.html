@@ -234,7 +234,7 @@ table.e5{width:100%;border-collapse:collapse;background:var(--card);border:1px s
 <section class="band" id="projets" style="padding-top:0">
   <div class="wrap">
     <h2>Projets</h2>
-    <p class="lead">Une sélection de réalisations, en entreprise et en formation.</p>
+    <p class="lead">Mes réalisations en détail, en entreprise et en formation. Filtrez par contexte.</p>
     <div class="filters" role="group" aria-label="Filtrer les projets" id="filters"></div>
     <div class="projects" id="projects"></div>
   </div>
@@ -307,11 +307,12 @@ table.e5{width:100%;border-collapse:collapse;background:var(--card);border:1px s
     <h2>Contact</h2>
     <p class="lead">Une question sur un projet, une opportunité après le BTS ? Écrivez-moi.</p>
     <div class="contact">
-      <a class="ct" href="mailto:wery.matheo3@gmail.com"><span>E-mail</span><strong>wery.matheo3@gmail.com</strong></a>
-      <a class="ct" href="https://www.linkedin.com/in/math%C3%A9o-wery-6864a8333/"><span>LinkedIn</span><strong>Mathéo Wery</strong></a>
+      <a class="ct" href="mailto:prenom.nom@exemple.fr"><span>E-mail</span><strong>prenom.nom@exemple.fr</strong></a>
+      <a class="ct" href="https://www.linkedin.com/"><span>LinkedIn</span><strong>linkedin.com/in/votre-profil</strong></a>
       <a class="ct" href="https://github.com/MatheoWery"><span>GitHub</span><strong>github.com/MatheoWery</strong></a>
       <a class="ct" href="#contact"><span>Documents</span><strong>CV &amp; tableau de synthèse</strong></a>
     </div>
+    <p class="note">Coordonnées et liens d'exemple, à remplacer par les vôtres.</p>
   </div>
 </section>
 
@@ -351,12 +352,25 @@ const SKILLS=[
 ];
 const PROJ=[
   {cat:'Entreprise',ico:'sec',t:'Audit de sécurité Active Directory',ctx:'Loire Industrie · 2026',d:'Audit complet de l’annuaire avec PingCastle, puis plan de remédiation priorisé mené avec mon tuteur.',l:['Analyse des comptes à privilèges et des mots de passe anciens','Renforcement de la stratégie d’audit des contrôleurs de domaine','Démarche progressive pour la signature LDAP, sans casser la prod']},
-  {cat:'Entreprise',ico:'doc',t:'Plateforme e-learning',ctx:'Mission d’alternance',d:'Mise en place d’une solution SaaS pour automatiser les recyclages de formation obligatoires.',l:['Réunion de recueil des besoins avec RH et QHSE','Cahier des charges : SSO Active Directory, cloud, intégration Kelio','Appel d’offres auprès des éditeurs, tests visés en 2027']},
+  {cat:'Entreprise',ico:'doc',c:[4,5],t:'Plateforme e-learning',ctx:'Mission d’alternance',d:'Mise en place d’une solution SaaS pour automatiser les recyclages de formation obligatoires.',l:['Réunion de recueil des besoins avec RH et QHSE','Cahier des charges : SSO Active Directory, cloud, intégration Kelio','Appel d’offres auprès des éditeurs, tests visés en 2027']},
   {cat:'Entreprise',ico:'sup',t:'Supervision réseau PRTG',ctx:'Loire Industrie',d:'Intégration des équipements dans PRTG et construction de la carte de supervision du réseau.',l:['Ajout et paramétrage des capteurs','Carte visuelle de l’infrastructure','Alertes pour réagir avant l’incident']},
-  {cat:'Entreprise',ico:'srv',t:'Parc & déploiement par GPO',ctx:'Loire Industrie',d:'Déploiement et mise à jour des logiciels par stratégie de groupe, inventaire enrichi dans l’AD.',l:['Déploiements logiciels par GPO','Numéros de série des PC stockés dans un extensionAttribute','Support utilisateurs par tickets']},
+  {cat:'Entreprise',ico:'srv',c:[1,5],t:'Parc & déploiement par GPO',ctx:'Loire Industrie',d:'Déploiement et mise à jour des logiciels par stratégie de groupe, inventaire enrichi dans l’AD.',l:['Déploiements logiciels par GPO','Numéros de série des PC stockés dans un extensionAttribute','Support utilisateurs par tickets']},
   {cat:'Formation',ico:'box',t:'Serveurs Minecraft sous Docker',ctx:'TP BTS SIO',d:'Construction d’images multi-versions et migration d’un monde joueur entre deux versions.',l:['6 images survie / créatif sur 3 versions','Volume nommé pour conserver les données','Migration 1.20.4 → 1.21.10 sans perte']},
-  {cat:'Formation',ico:'net',t:'Mission SIOCRAFT',ctx:'Projet de groupe BTS SIO',d:'Événement Minecraft de la section : création de la map « dé à coudre » et mise en ligne du serveur.',l:['Conception de la map','Lancement du serveur en conteneur Docker','Travail en équipe']}
+  {cat:'Formation',ico:'net',t:'Mission SIOCRAFT',ctx:'Projet de groupe BTS SIO',d:'Événement Minecraft de la section : création de la map « dé à coudre » et mise en ligne du serveur.',l:['Conception de la map','Lancement du serveur en conteneur Docker','Travail en équipe']},
+  {cat:'Formation',ico:'doc',t:'Déploiement de GLPI',ctx:'BTS SIO',d:'Installation de GLPI pour centraliser la gestion des tickets d’assistance et l’inventaire du parc informatique.',c:[1,2]},
+  {cat:'Formation',ico:'sec',t:'Pare-feu pfSense',ctx:'BTS SIO',d:'Mise en place d’un pare-feu pfSense : règles de filtrage du trafic et accès distant par VPN.',c:[1,5]},
+  {cat:'Formation',ico:'srv',t:'Serveur web WordPress & SEO',ctx:'BTS SIO',d:'Installation d’un serveur web hébergeant un site WordPress, avec un travail de référencement naturel.',c:[3,5]},
+  {cat:'Formation',ico:'sup',t:'Supervision réseau',ctx:'BTS SIO',d:'Mise en place d’une solution de supervision pour surveiller l’état des équipements du réseau.',c:[1,5]},
+  {cat:'Formation',ico:'doc',t:'Mon portfolio web',ctx:'BTS SIO',d:'Conception et hébergement de ce portfolio sur GitHub Pages, pour présenter mon parcours et mes réalisations.',c:[3,6]},
+  {cat:'Entreprise',ico:'net',t:'VLAN pour imprimante',ctx:'Loire Industrie · 1re année',d:'Création et configuration d’un VLAN pour l’intégration d’une imprimante au réseau de l’entreprise.',c:[1,5]},
+  {cat:'Entreprise',ico:'net',t:'Caméras IP',ctx:'Loire Industrie · 1re année',d:'Installation et configuration de caméras IP sur le réseau de l’entreprise.',c:[1,5]},
+  {cat:'Entreprise',ico:'sec',t:'Sensibilisation à la cybersécurité',ctx:'Loire Industrie · 1re année',d:'Formation des utilisateurs aux bons réflexes de cybersécurité.',c:[1,5]},
+  {cat:'Entreprise',ico:'srv',t:'Mise à jour Windows du parc',ctx:'Loire Industrie · 1re année',d:'Mise à jour Windows de l’ensemble des PC de l’entreprise.',c:[1,5]},
+  {cat:'Entreprise',ico:'srv',t:'Configuration des postes',ctx:'Loire Industrie · 1re année',d:'Préparation et configuration des postes de travail pour les utilisateurs.',c:[1,2,5]},
+  {cat:'Entreprise',ico:'doc',t:'Documentation & procédures',ctx:'Loire Industrie · 1re année',d:'Rédaction de documentations et de procédures pour le service informatique.',c:[1,5]},
+  {cat:'Entreprise',ico:'doc',t:'Inventaire complet du parc',ctx:'Loire Industrie · 2e année',d:'Recensement de tout le parc informatique, avec les numéros de série des PC renseignés dans l’Active Directory.',c:[1]}
 ];
+const CS=['Patrimoine informatique','Assistance & incidents','Présence en ligne','Mode projet','Service aux utilisateurs','Développement pro'];
 
 /* ---- compétences ---- */
 document.getElementById('skills').innerHTML=SKILLS.map(s=>`<article class="sk"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--mark)">${ICON[s.i]}</svg><h3>${esc(s.t)}</h3><p class="muted" style="margin-top:6px;font-size:15px">${esc(s.d)}</p><div class="chips">${s.c.map(c=>`<span>${esc(c)}</span>`).join('')}</div></article>`).join('');
@@ -369,7 +383,7 @@ const fEl=document.getElementById('filters'),pEl=document.getElementById('projec
 const topo='<svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">'+[0,1,2,3,4].map(i=>`<path d="M0 ${90-i*14} C 60 ${60-i*14}, 120 ${100-i*14}, 180 ${70-i*14} S 270 ${50-i*14}, 300 ${70-i*14}" stroke="#fff" fill="none" stroke-width="1"/>`).join('')+'</svg>';
 const renderP=()=>{
   fEl.innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur}">${c}</button>`).join('');
-  pEl.innerHTML=PROJ.filter(p=>cur==='Tous'||p.cat===cur).map(p=>`<article class="pj"><div class="top">${topo}<em>${esc(p.cat)}</em><small>${esc(p.ctx)}</small></div><div class="body"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('');
+  pEl.innerHTML=PROJ.filter(p=>cur==='Tous'||p.cat===cur).map(p=>`<article class="pj"><div class="top">${topo}<em>${esc(p.cat)}</em><small>${esc(p.ctx)}</small></div><div class="body"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${(p.l?'<ul>'+p.l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(p.c?'<div class="chips">'+p.c.map(n=>'<span>'+CS[n-1]+'</span>').join('')+'</div>':'')}</div></article>`).join('');
 };
 fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;try{localStorage.setItem('pf-filter',cur)}catch(_){}renderP()});
 renderP();
