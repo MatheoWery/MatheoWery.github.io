@@ -175,6 +175,17 @@ table.e5{width:100%;border-collapse:collapse;background:var(--card);border:1px s
 .next small{color:#b8c4c8;font-size:14px}
 @media(max-width:600px){.races thead{display:none}.races,.races tbody,.races tr,.races td{display:block}.races tr{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}.races td{border:0;padding:2px 0}.races td:last-child{white-space:normal}}
 
+/* veille */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
+.vcard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--mark);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.vcard span{font:600 13px "JetBrains Mono",monospace;color:var(--mark)}
+.vcard p{font-size:15px;color:var(--soft);margin:0;flex:1}
+.vcard a{font-weight:600;min-height:44px;display:flex;align-items:center}
+.vt{margin:40px 0 14px;font-size:22px}
+.vsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.vsteps>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:15px;color:var(--soft)}
+.vsteps b{display:block;color:var(--ink);font:800 18px Archivo,sans-serif;margin-bottom:6px}
+
 @media(max-width:900px){.two,.race{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.links{width:100%;margin-left:0}.cp-list{display:grid}.fig{height:220px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -191,6 +202,7 @@ table.e5{width:100%;border-collapse:collapse;background:var(--card);border:1px s
       <a href="#projets">Projets</a>
       <a href="#e5">Réalisations E5</a>
       <a href="#alternance">Alternance</a>
+      <a href="#veille">Veille</a>
       <a href="#hors-reseau">Hors réseau</a>
       <a href="#contact">Contact</a>
     </div>
@@ -342,10 +354,26 @@ table.e5{width:100%;border-collapse:collapse;background:var(--card);border:1px s
 <section class="band" id="veille">
   <div class="wrap">
     <h2>Veille technologique</h2>
-    <p class="lead">Le sujet de veille que je suis tout au long du BTS, mes sources et mes synthèses.</p>
+    <p class="lead">Mon sujet : la sécurité de l’Active Directory et les principales failles de sécurité dans le monde. Une veille construite autour de mon quotidien en entreprise, où l’annuaire est au cœur de l’infrastructure.</p>
+
+    <div class="vgrid">
+      <article class="vcard"><span>Source officielle</span><h3>CERT-FR</h3><p>Le centre d’alerte de l’ANSSI : alertes sur les failles activement exploitées et avis de sécurité, dont les correctifs Microsoft mensuels.</p><a href="https://www.cert.ssi.gouv.fr/">cert.ssi.gouv.fr</a></article>
+      <article class="vcard"><span>Source technique</span><h3>IT-Connect</h3><p>Le site de référence en français sur Windows Server et l’Active Directory : actualités des failles et tutoriels pour s’en protéger.</p><a href="https://www.it-connect.fr/">it-connect.fr</a></article>
+      <article class="vcard"><span>Actualité internationale</span><h3>BleepingComputer</h3><p>Les grandes failles, ransomwares et cyberattaques dans le monde, souvent publiés en premier. En anglais.</p><a href="https://www.bleepingcomputer.com/">bleepingcomputer.com</a></article>
+    </div>
+
+    <h3 class="vt">Ma méthode</h3>
+    <div class="vsteps">
+      <div><b>Collecter</b>Chaque lundi, je reçois par e-mail un résumé automatisé (assistant IA) des publications de la semaine du CERT-FR et d’IT-Connect, avec les liens vers les articles.</div>
+      <div><b>Trier</b>Je lis les articles d’origine et garde ce qui concerne notre environnement : Active Directory, Windows Server, GPO, Entra ID, WatchGuard, PRTG.</div>
+      <div><b>Appliquer</b>Quand une faille nous concerne, je vérifie avec mon tuteur si nos systèmes sont exposés et si les correctifs sont déployés.</div>
+      <div><b>Partager</b>Chaque mois, je publie ici une synthèse de ce que j’ai retenu et de ce que j’ai appliqué.</div>
+    </div>
+
+    <h3 class="vt">Mes synthèses</h3>
     <div class="veille">
-      <h3>Sujet à venir</h3>
-      <p class="muted" style="margin-top:8px">Cette section accueillera mon sujet de veille, mes outils (flux RSS, newsletters, alertes) et mes articles de synthèse.</p>
+      <h3>Première synthèse : décembre 2026</h3>
+      <p class="muted" style="margin-top:8px">Les synthèses mensuelles seront publiées ici, avec les failles marquantes du mois et les actions menées en entreprise.</p>
     </div>
   </div>
 </section>
