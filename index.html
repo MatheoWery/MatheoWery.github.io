@@ -155,6 +155,26 @@ table.e5{width:100%;border-collapse:collapse;background:var(--card);border:1px s
   .e5 tr.grp{padding:0}.e5 tr.grp td{display:block;padding:10px 14px}
 }
 
+/* courses */
+.rstats{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.rstats strong{display:block;font:900 clamp(24px,3vw,34px)/1.1 Archivo,sans-serif;color:var(--mark)}
+.rstats span{font-size:14px;color:#b8c4c8}
+.rtitle{margin:44px 0 14px;font-size:22px}
+.races{width:100%;border-collapse:collapse;font-size:15px}
+.races th{text-align:start;font:700 13px Archivo,sans-serif;color:#b8c4c8;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.18)}
+.races td{padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
+.races td:first-child{white-space:nowrap;color:#b8c4c8;font-size:14px}
+.races td.t{font:800 19px Archivo,sans-serif;color:#fff;white-space:nowrap}
+.races td:last-child{white-space:nowrap;font-weight:600}
+.races b{display:block;font-weight:700}
+.races small{display:block;color:#b8c4c8;font-size:13px;font-weight:400}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.next>div{border:1px solid rgba(255,255,255,.18);border-left:4px solid var(--mark);border-radius:12px;padding:16px 18px}
+.next span{display:block;font:600 13px "JetBrains Mono",monospace;color:var(--mark);margin-bottom:4px}
+.next b{display:block;font:800 18px Archivo,sans-serif}
+.next small{color:#b8c4c8;font-size:14px}
+@media(max-width:600px){.races thead{display:none}.races,.races tbody,.races tr,.races td{display:block}.races tr{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}.races td{border:0;padding:2px 0}.races td:last-child{white-space:normal}}
+
 @media(max-width:900px){.two,.race{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.links{width:100%;margin-left:0}.cp-list{display:grid}.fig{height:220px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -183,7 +203,7 @@ table.e5{width:100%;border-collapse:collapse;background:var(--card);border:1px s
     <span class="tag"><b></b>En alternance chez Loire Industrie · Saint-Chamond</span>
     <h1 class="name">Mathéo Wery<span>.</span></h1>
     <p class="role">Technicien systèmes &amp; réseaux en devenir — BTS SIO option SISR</p>
-    <p class="lead">J'administre, je supervise et je sécurise des infrastructures réelles. Et le week-end, je cours des trails. Même logique : on prépare, on surveille les signaux, on va au bout.</p>
+    <p class="lead">J'administre, je supervise et je sécurise des infrastructures réelles. Et le week-end, je cours : running, trail et Spartan. Même logique : on prépare, on surveille les signaux, on va au bout.</p>
     <div class="cta">
       <a class="btn main" href="#projets">Voir mes projets</a>
       <a class="btn" href="#contact">Me contacter</a>
@@ -198,7 +218,7 @@ table.e5{width:100%;border-collapse:collapse;background:var(--card);border:1px s
     <div class="stat"><strong>SISR</strong><span>Option systèmes &amp; réseaux</span></div>
     <div class="stat"><strong>~100</strong><span>salariés dans l'entreprise que j'accompagne</span></div>
     <div class="stat"><strong id="nbReal">20</strong><span>réalisations au tableau de synthèse E5</span></div>
-    <div class="stat"><strong>10 km</strong><span>Spartan Winter Trail, Morzine</span></div>
+    <div class="stat"><strong>5</strong><span>courses en 2026, du trail au Spartan</span></div>
   </div>
 </section>
 
@@ -217,7 +237,7 @@ table.e5{width:100%;border-collapse:collapse;background:var(--card);border:1px s
         <dt>Rythme</dt><dd>Alternance</dd>
         <dt>Entreprise</dt><dd>Loire Industrie, Saint-Chamond</dd>
         <dt>Poste</dt><dd>Alternant technicien systèmes et réseaux</dd>
-        <dt>Mode</dt><dd>Trail &amp; courses Spartan</dd>
+        <dt>Hors réseau</dt><dd>Running, trail &amp; Spartan</dd>
       </dl>
     </aside>
   </div>
@@ -277,16 +297,44 @@ table.e5{width:100%;border-collapse:collapse;background:var(--card);border:1px s
 </section>
 
 <section class="band dark" id="hors-reseau">
-  <div class="wrap race">
-    <div>
-      <h2>Hors réseau</h2>
-      <p class="lead">Quand je déconnecte, je cours. Trail en montagne, courses à obstacles Spartan : de l'endurance, du mental, et beaucoup de préparation.</p>
-      <p class="muted">Prochain départ : le Spartan Winter Trail de Morzine, 10 km dans la neige. Et une saison Spartan complète derrière.</p>
+  <div class="wrap">
+    <div class="race">
+      <div>
+        <h2>Hors réseau</h2>
+        <p class="lead">Quand je déconnecte, je cours : running, trail et courses à obstacles Spartan. De l’urbain au trail de nuit, chaque dossard est une nouvelle ligne de départ.</p>
+        <div class="rstats">
+          <div><strong>5</strong><span>courses en 2026</span></div>
+          <div><strong>38,5 km</strong><span>de compétition</span></div>
+          <div><strong>Top 33 %</strong><span>meilleur classement (Babets)</span></div>
+        </div>
+      </div>
+      <div class="bib" aria-label="Dossard de la prochaine course">
+        <div class="when">Prochain départ</div>
+        <div class="ev">Spartan Winter Trail</div>
+        <div class="num">10K</div>
+        <div class="when">Morzine · 13 décembre 2026</div>
+      </div>
     </div>
-    <div class="bib" aria-label="Dossard de course">
-      <div class="ev">Spartan Winter Trail</div>
-      <div class="num">10K</div>
-      <div class="when">Morzine · 13 décembre 2026</div>
+
+    <h3 class="rtitle">Mes courses</h3>
+    <div class="scroll">
+      <table class="races">
+        <thead><tr><th>Date</th><th>Course</th><th>Format</th><th>Temps</th><th>Classement</th></tr></thead>
+        <tbody>
+          <tr><td>29 nov. 2026</td><td><b>Trail des Babets</b><small>Sorbiers (42)</small></td><td>Trail 8 km · 281 m D+</td><td class="t">42’26”</td><td>73e / 223<small>8e Espoir</small></td></tr>
+          <tr><td>14 nov. 2026</td><td><b>La Villardaire</b><small>Villars (42) · trail de nuit</small></td><td>Trail 10 km · 290 m D+</td><td class="t">55’30”</td><td>113e / 250<small>12e Espoir</small></td></tr>
+          <tr><td>4 oct. 2026</td><td><b>Spartan Sprint Estérel</b><small>Saint-Raphaël (83)</small></td><td>Obstacles · 5 km</td><td class="t">1h22’54”</td><td>564e / 1 063<small>32e / 58 catégorie</small></td></tr>
+          <tr><td>19 sept. 2026</td><td><b>Spartan Sprint Paris</b><small>Jablines (77)</small></td><td>Obstacles · 5 km</td><td class="t">1h15’58”</td><td>792e / 1 594<small>92e / 159 catégorie</small></td></tr>
+          <tr><td>14 juin 2026</td><td><b>Urban Trail</b><small>Andrézieux-Bouthéon (42)</small></td><td>Trail urbain 10,5 km</td><td class="t">1h06’21”</td><td>236e<small>Junior</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="rtitle">À venir</h3>
+    <div class="next">
+      <div><span>13 déc. 2026</span><b>Spartan Winter Trail</b><small>Morzine · 10 km dans la neige</small></div>
+      <div><span>Déc. 2026</span><b>Sainté City Run by Night</b><small>Saint-Étienne · course urbaine de nuit</small></div>
+      <div><span>2027</span><b>Saison Spartan</b><small>Objectif : enchaîner les courses à obstacles</small></div>
     </div>
   </div>
 </section>
