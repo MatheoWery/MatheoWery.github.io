@@ -523,7 +523,7 @@ e5f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 renderE5();
 
 /* ---- liste mobile des checkpoints ---- */
-document.getElementById('cpList').innerHTML=CPS.map((c,i)=>`<li><b>CP${i+1}</b><span>${esc(c.t)}</span></li>`).join('');
+document.getElementById('cpList').innerHTML=CPS.map((c,i)=>`<li><span>${esc(c.t)}</span></li>`).join('');
 
 /* ---- courbes de niveau ---- */
 const ct=document.getElementById('contours');
@@ -554,7 +554,6 @@ const drawProfile=()=>{
     const last=i===pts.length-1;
     s+=`<line x1="${x}" x2="${x}" y1="${y}" y2="${H-padB+6}" stroke="var(--soft)" stroke-opacity=".35"/>`;
     s+=`<g transform="translate(${x} ${y})"><rect x="-8" y="-8" width="16" height="16" transform="rotate(45)" fill="${last?'var(--mark)':'var(--bg)'}" stroke="var(--mark)" stroke-width="3"/></g>`;
-    s+=`<text x="${x}" y="${H-padB+24}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="var(--soft)">CP${i+1}</text>`;
     if(!narrow){
       const lx=Math.min(Math.max(x,70),W-70),up=i%2===0?30:48;
       s+=`<text x="${lx}" y="${y-up+8}" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="13" fill="var(--ink)">${esc(CPS[i].t)}</text>`;
