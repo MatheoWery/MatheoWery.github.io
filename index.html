@@ -186,6 +186,20 @@ table.e5{width:100%;border-collapse:collapse;background:var(--card);border:1px s
 .vsteps>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:15px;color:var(--soft)}
 .vsteps b{display:block;color:var(--ink);font:800 18px Archivo,sans-serif;margin-bottom:6px}
 
+/* fiches de veille */
+.fgrid{display:grid;gap:16px}
+.fiche{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--mark);border-radius:16px;padding:20px 22px}
+.fiche .fh{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 13px "JetBrains Mono",monospace;color:var(--mark)}
+.fiche .fh time{color:var(--soft)}
+.fiche h4{margin:8px 0 6px;font:800 19px/1.3 Archivo,sans-serif}
+.fiche h4 a{color:var(--ink)}
+.fiche dl{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:12px 0 0}
+.fiche dt{font-weight:600;font-size:14px}
+.fiche dd{margin:2px 0 0;color:var(--soft);font-size:15px}
+.fiche .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.fiche .tags span{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--soft)}
+@media(min-width:800px){.fiche dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 @media(max-width:900px){.two,.race{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.links{width:100%;margin-left:0}.cp-list{display:grid}.fig{height:220px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -367,13 +381,12 @@ table.e5{width:100%;border-collapse:collapse;background:var(--card);border:1px s
       <div><b>Collecter</b>Chaque lundi, je reçois par e-mail un résumé automatisé (assistant IA) des publications de la semaine du CERT-FR et d’IT-Connect, avec les liens vers les articles.</div>
       <div><b>Trier</b>Je lis les articles d’origine et garde ce qui concerne notre environnement : Active Directory, Windows Server, GPO, Entra ID, WatchGuard, PRTG.</div>
       <div><b>Appliquer</b>Quand une faille nous concerne, je vérifie avec mon tuteur si nos systèmes sont exposés et si les correctifs sont déployés.</div>
-      <div><b>Partager</b>Chaque mois, je publie ici une synthèse de ce que j’ai retenu et de ce que j’ai appliqué.</div>
+      <div><b>Ficher</b>Chaque article retenu fait l’objet d’une fiche publiée ci-dessous : dates de publication et de consultation, résumé, pertinence pour mon métier et lien avec mes projets.</div>
     </div>
 
-    <h3 class="vt">Mes synthèses</h3>
-    <div class="veille">
-      <h3>Première synthèse : décembre 2026</h3>
-      <p class="muted" style="margin-top:8px">Les synthèses mensuelles seront publiées ici, avec les failles marquantes du mois et les actions menées en entreprise.</p>
+    <h3 class="vt">Mes fiches de veille</h3>
+    <div id="fiches" class="fgrid" aria-live="polite">
+      <div class="veille"><p class="muted" style="margin:0">Les fiches de veille seront publiées ici au fil des semaines.</p></div>
     </div>
   </div>
 </section>
@@ -556,6 +569,27 @@ const drawProfile=()=>{
 };
 const roP=new ResizeObserver(drawProfile);roP.observe(fig);
 }
+</script>
+<script>
+// Fiches de veille : chargées depuis veille.json (la plus récente en premier)
+(async()=>{
+  const box=document.getElementById('fiches');if(!box)return;
+  const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fr=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?esc(d):x.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})};
+  try{
+    const r=await fetch('veille.json',{cache:'no-cache'});if(!r.ok)return;
+    const f=(await r.json()).sort((a,b)=>(b.date_consultation||'').localeCompare(a.date_consultation||''));
+    if(!f.length)return;
+    box.innerHTML=f.map(x=>`<article class="fiche">
+      <div class="fh"><span>${esc(x.source)}</span><time datetime="${esc(x.date_publication)}">Publié le ${fr(x.date_publication)}</time><time datetime="${esc(x.date_consultation)}">Consulté le ${fr(x.date_consultation)}</time></div>
+      <h4><a href="${esc(x.lien)}" target="_blank" rel="noopener">${esc(x.titre)}</a></h4>
+      <dl><div><dt>Résumé</dt><dd>${esc(x.resume)}</dd></div>
+      <div><dt>Pertinence pour mon métier</dt><dd>${esc(x.pertinence)}</dd></div>
+      <div><dt>Lien avec ma veille et mes projets</dt><dd>${esc(x.lien_projets)}</dd></div></dl>
+      ${(x.tags||[]).length?`<div class="tags">${x.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
+    </article>`).join('');
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
